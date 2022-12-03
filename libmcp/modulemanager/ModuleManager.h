@@ -1,0 +1,48 @@
+/* === This file is part of MCP ===
+ *
+ *   SPDX-FileCopyrightText: 2022 Artem Grinev <agrinev@manjaro.org>
+ *   SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ */
+#pragma once
+
+#include "ModuleDescription.h"
+
+#include <kangaru/kangaru.hpp>
+
+#include <memory>
+#include <string>
+#include <vector>
+
+#include <sigc++/signal.h>
+
+namespace MCP::Lib::Common::Modules {
+
+template<typename TView>
+class ModuleManagerBase
+{
+public:
+    ModuleManagerBase() = default;
+    virtual ~ModuleManagerBase() = default;
+
+    template<MCP::Lib::Common::Modules::Description<TView> T>
+    void load_from_description()
+    {
+        auto *view = T::create_view();
+
+        T::inject(view, container);
+
+        const auto &it = m_loaded_modules.emplace_back(
+            std::pair{T::meta_info(), std::unique_ptr<TView>(view)});
+
+        module_added.emit(it.first, it.second.get());
+    }
+
+    sigc::signal<void(const ModuleMetaInfo &, TView *)> module_added;
+
+protected:
+    kgr::container container;
+    std::vector<std::pair<ModuleMetaInfo, std::unique_ptr<TView>>> m_loaded_modules;
+};
+
+} // namespace MCP::Lib::Common::Modules
