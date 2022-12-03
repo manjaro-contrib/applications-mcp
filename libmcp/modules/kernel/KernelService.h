@@ -1,0 +1,42 @@
+/* === This file is part of MCP ===
+ *
+ *   SPDX-FileCopyrightText: 2022 Artem Grinev <agrinev@manjaro.org>
+ *   SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ */
+#pragma once
+#include "KernelServiceBase.h"
+
+#include <pamac/pamac.hpp>
+
+#include <sigc++/sigc++.h>
+
+#include <optional>
+#include <vector>
+
+namespace MCP::Lib::Modules::Kernel {
+
+class KernelService : public KernelServiceBase
+{
+public:
+    KernelService(gi::repository::Pamac::Database &database);
+
+    virtual ~KernelService() = default;
+
+    virtual void install_kernel(
+        const std::string &package_name,
+        Common::ProgressNotifierBase<Common::TransactionProgress> &progress) override;
+    virtual void remove_kernel(
+        const std::string &package_name,
+        Common::ProgressNotifierBase<Common::TransactionProgress> &progress) override;
+
+    virtual std::future<std::optional<std::string>> pull_changelog(
+        const std::pair<int, int> &version) override;
+    virtual std::future<std::vector<std::string>> get_extra_module_names(
+        const std::string &package_name) override;
+
+private:
+    gi::repository::Pamac::Database &m_database;
+};
+
+} // namespace MCP::Lib::Modules::Kernel

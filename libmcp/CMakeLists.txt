@@ -22,8 +22,10 @@ add_subdirectory(common)
 
 target_link_libraries(libmcp-common
     PUBLIC
+    pamac-cppgir
     PkgConfig::libpamac
     PkgConfig::GLib
+    PkgConfig::libsigc++
 )
 
 
@@ -39,3 +41,5 @@ target_link_libraries(libmcp PUBLIC
     PkgConfig::libsigc++)
 
 add_subdirectory(modulemanager)
+
+add_subdirectory(modules)
