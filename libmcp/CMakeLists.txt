@@ -15,6 +15,8 @@ pkg_check_modules(libsigc++ REQUIRED sigc++-3.0 IMPORTED_TARGET)
 
 include_directories(${CMAKE_CURRENT_LIST_DIR})
 
+add_subdirectory(gi)
+
 ## Common files for modules
 add_subdirectory(common)
 
