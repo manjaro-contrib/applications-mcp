@@ -23,8 +23,8 @@ target_compile_definitions(pamac-cppgir PUBLIC
 target_include_directories(pamac-cppgir PUBLIC
     ${CMAKE_CURRENT_LIST_DIR}/override
     ${cppgir_SOURCE_DIR}/expected-lite/include
-    ${cppgir_SOURCE_DIR}/
-    ${CMAKE_CURRENT_LIST_DIR}/
+    ${cppgir_SOURCE_DIR}
+    ${CMAKE_CURRENT_LIST_DIR}
 )
 
 target_link_libraries(pamac-cppgir PUBLIC
