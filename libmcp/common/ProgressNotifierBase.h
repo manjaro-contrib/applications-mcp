@@ -8,10 +8,10 @@
 
 #include <string>
 
-namespace MCP::MCP::Lib::Common {
+namespace MCP::Lib::Common {
 
 template<typename T>
-struct ProgressBase
+struct ProgressNotifierBase
 {
     virtual void start() = 0;
     virtual void report(const T &value) = 0;
@@ -19,4 +19,4 @@ struct ProgressBase
     virtual void error(const std::string &message) = 0;
 };
 
-} // namespace MCP::MCP::Lib::Common
+} // namespace MCP::Lib::Common
