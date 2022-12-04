@@ -8,6 +8,7 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(MCP_BUILD_CORE "Build library" ON)
+option(MCP_BUILD_GUI_QT "Build Qt GUI" ON)
 
 find_package(fmt REQUIRED)
 
@@ -15,3 +16,8 @@ if(MCP_BUILD_CORE)
     message(STATUS "Configuring Core library...")
     add_subdirectory(libmcp)
 endif(MCP_BUILD_CORE)
+
+if(MCP_BUILD_GUI_QT)
+    message(STATUS "Configuring Qt GUI...")
+    add_subdirectory(mcp-qt)
+endif(MCP_BUILD_GUI_QT)

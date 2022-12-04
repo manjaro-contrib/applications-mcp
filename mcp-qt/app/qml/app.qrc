@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>MainSideMenu.qml</file>
+        <file>AboutWindow.qml</file>
+    </qresource>
+</RCC>

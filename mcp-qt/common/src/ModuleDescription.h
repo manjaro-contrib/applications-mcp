@@ -1,0 +1,66 @@
+/* === This file is part of MCP ===
+ *
+ *   SPDX-FileCopyrightText: 2022 Artem Grinev <agrinev@manjaro.org>
+ *   SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ */
+
+#pragma once
+
+#include <modulemanager/ModuleDescription.h>
+
+#include <QQmlContext>
+#include <QQuickItem>
+#include <QQuickWidget>
+#include <QWidget>
+#include <QtQml/QQmlExtensionPlugin>
+
+namespace MCP::Qt::Common {
+namespace {
+namespace Modules = MCP::Lib::Common::Modules;
+}
+
+template<typename T>
+concept ExtensionPlugin = requires(T, const char uri[])
+{
+    T::registerTypes(uri);
+};
+
+template<const char ResourceUrl[],
+         const char Name[],
+         const char Description[],
+         const char Icon[],
+         ExtensionPlugin TPlugin,
+         typename TViewModel>
+class QmlModuleDescription : public Modules::ModuleDescription<Name, Description, Icon>
+{
+public:
+    static void inject(QWidget *wgt, kgr::container &container)
+    {
+        auto &vm = container.service<TViewModel>();
+
+        qobject_cast<QQuickWidget *>(wgt)->rootContext()->setContextProperty("vm",
+                                                                             QVariant::fromValue(
+                                                                                 &vm));
+    }
+
+    static QWidget *create_view()
+    {
+        TPlugin::registerTypes(Name);
+        auto wgt = new QQuickWidget;
+
+        wgt->setResizeMode(QQuickWidget::SizeRootObjectToView);
+        wgt->setSource(QUrl(QString::fromUtf8(ResourceUrl)));
+
+        return wgt;
+    }
+};
+
+inline QVariantMap mapModuleMetaInfo(const Modules::ModuleMetaInfo &info)
+{
+    return {{"name", QString::fromStdString(info.name)},
+            {"description", QString::fromStdString(info.description)},
+            {"icon", QString::fromStdString(info.icon)}};
+}
+
+} // namespace MCP::Qt::Common

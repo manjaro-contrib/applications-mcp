@@ -1,0 +1,20 @@
+add_library(mcp-qt-common STATIC)
+
+target_link_libraries(mcp-qt-common
+    PUBLIC
+    libmcp
+    fmt::fmt
+    Qt::Widgets
+    Qt::Quick
+    Qt::Qml
+    Qt::QuickWidgets
+    Qt::QuickControls2
+    KF5::Kirigami2
+    KF5::I18n
+    KF5::CoreAddons
+    KF5::Auth
+)
+
+add_subdirectory(qml)
+
+add_subdirectory(src)
