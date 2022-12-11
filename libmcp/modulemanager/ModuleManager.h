@@ -28,6 +28,8 @@ public:
     template<MCP::Lib::Common::Modules::Description<TView> T>
     void load_from_description()
     {
+        T::register_dependencies(m_container);
+
         auto *view = T::create_view();
 
         T::inject(view, container);

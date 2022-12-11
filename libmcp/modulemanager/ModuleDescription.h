@@ -35,6 +35,7 @@ concept Description = requires(T, TView *view, kgr::container &container)
     T::inject(view, container);
     T::create_view();
     T::meta_info();
+    T::register_dependencies(container);
 };
 
 } // namespace MCP::Lib::Common::Modules
