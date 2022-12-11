@@ -32,7 +32,7 @@ public:
 
         auto *view = T::create_view();
 
-        T::inject(view, container);
+        T::inject(view, m_container);
 
         const auto &it = m_loaded_modules.emplace_back(
             std::pair{T::meta_info(), std::unique_ptr<TView>(view)});
@@ -40,10 +40,12 @@ public:
         module_added.emit(it.first, it.second.get());
     }
 
+    kgr::container &container() { return m_container; }
+
     sigc::signal<void(const ModuleMetaInfo &, TView *)> module_added;
 
 protected:
-    kgr::container container;
+    kgr::container m_container;
     std::vector<std::pair<ModuleMetaInfo, std::unique_ptr<TView>>> m_loaded_modules;
 };
 
