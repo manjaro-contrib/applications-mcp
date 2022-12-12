@@ -1,4 +1,4 @@
-add_library(mcp-qt-common STATIC)
+add_library(mcp-qt-common SHARED)
 
 target_link_libraries(mcp-qt-common
     PUBLIC

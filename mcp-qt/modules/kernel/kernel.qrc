@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/kernel-page">
+        <file>package/contents/ui/View.qml</file>
+        <file>package/contents/ui/KernelListView.qml</file>
+        <file>package/contents/ui/KernelDelegate.qml</file>
+        <file>package/contents/ui/ChangelogSheet.qml</file>
+    </qresource>
+</RCC>

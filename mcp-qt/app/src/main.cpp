@@ -4,6 +4,10 @@
 
 #include <MainWindow.h>
 
+#include <common/PamacDatabaseService.h>
+
+#include <modules/kernel/KernelModuleDescription.h>
+
 int main(int argc, char **argv)
 {
     QApplication app(argc, argv);
@@ -13,6 +17,13 @@ int main(int argc, char **argv)
     }
 
     MainWindow window;
+
+    auto &diContainer = window.manager()->container();
+
+    diContainer.emplace<PamacDatabaseService>(gi::repository::Pamac::Database::new_(
+        gi::repository::Pamac::Config::new_("/etc/mcp/pamac.conf")));
+
+    window.manager()->load_from_description<MCP::Qt::Kernel::KernelModuleDescription>();
 
     window.show();
 

@@ -18,3 +18,10 @@ find_package(KF5 ${KF_MIN_VERSION} REQUIRED COMPONENTS Kirigami2 I18n CoreAddons
 add_subdirectory(common)
 
 add_subdirectory(app)
+
+target_include_directories(mcp-qt PRIVATE ${CMAKE_CURRENT_LIST_DIR})
+
+add_subdirectory(modules)
+
+target_link_libraries(mcp-qt PRIVATE
+    mcp-qt-page-kernel)
