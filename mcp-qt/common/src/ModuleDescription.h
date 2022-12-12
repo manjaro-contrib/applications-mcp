@@ -21,9 +21,10 @@ namespace Modules = MCP::Lib::Common::Modules;
 }
 
 template<typename T>
-concept ExtensionPlugin = requires(T, const char uri[])
+concept ExtensionPlugin = requires(T, const char uri[], kgr::container &container)
 {
     T::registerTypes(uri);
+    T::registerDependencies(container);
 };
 
 template<const char ResourceUrl[],
@@ -42,6 +43,11 @@ public:
         qobject_cast<QQuickWidget *>(wgt)->rootContext()->setContextProperty("vm",
                                                                              QVariant::fromValue(
                                                                                  &vm));
+    }
+
+    static void register_dependencies(kgr::container &container)
+    {
+        TPlugin::registerDependencies(container);
     }
 
     static QWidget *create_view()
