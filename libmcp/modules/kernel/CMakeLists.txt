@@ -1,6 +1,6 @@
 set(CMAKE_CXX_STANDARD 23)
 
-add_library(libmcp-kernel STATIC
+add_library(libmcp-kernel SHARED
     Kernel.h
     KernelPackageMapper.h
     KernelRepository.cpp
