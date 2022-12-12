@@ -17,7 +17,7 @@ target_sources(libmcp PRIVATE
     ModuleManager.h
 )
 
-target_link_libraries(libmcp
+target_link_libraries(libmcp-common
     PUBLIC
     kangaru::kangaru
 )
