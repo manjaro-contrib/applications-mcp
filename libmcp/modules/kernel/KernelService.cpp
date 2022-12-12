@@ -127,30 +127,30 @@ void MCP::Lib::Modules::Kernel::KernelService::remove_kernel(
     run_transaction(transaction, progress);
 }
 
-std::future<std::optional<std::string>> MCP::Lib::Modules::Kernel::KernelService::pull_changelog(
-    const std::pair<int, int> &version)
+void MCP::Lib::Modules::Kernel::KernelService::pull_changelog(
+    const std::pair<int, int> &version,
+    const std::function<void(const std::optional<std::string> &)> &cb)
 {
-    return std::async(std::launch::async, [version]() -> std::optional<std::string> {
+    std::thread([version, cb]() {
         auto name = fmt::format("{}/share/mcp/changelogs/{}.{}.html",
                                 INSTALL_PREFIX,
                                 version.first,
                                 version.second);
 
         if (!std::filesystem::exists(name)) {
-            return {};
+            cb({});
         }
 
         std::ifstream ifs(name);
         std::string data((std::istreambuf_iterator<char>(ifs)), std::istreambuf_iterator<char>());
 
         if (!ifs.good()) {
-            return {};
+            return cb({});
         }
 
-        return data;
-    });
+        cb(data);
+    }).detach();
 }
-
 std::optional<std::string> current_kernel()
 {
     utsname nm;
@@ -168,10 +168,10 @@ std::optional<std::string> current_kernel()
     return fmt::format("linux{}{}", version[0], version[1]);
 }
 
-std::future<std::vector<std::string>>
-MCP::Lib::Modules::Kernel::KernelService::get_extra_module_names(const std::string &package_name)
+void MCP::Lib::Modules::Kernel::KernelService::get_extra_module_names(
+    const std::string &package_name, const std::function<void(const std::vector<std::string> &)> &cb)
 {
-    return std::async(std::launch::async, [this, package_name]() -> std::vector<std::string> {
+    std::thread([this, package_name, cb]() {
         auto current_package = current_kernel();
 
         auto group_pkgs = m_database.get_group_pkgs(
@@ -208,6 +208,6 @@ MCP::Lib::Modules::Kernel::KernelService::get_extra_module_names(const std::stri
             result.emplace_back(target_module_name);
         }
 
-        return result;
-    });
+        cb(result);
+    }).detach();
 }

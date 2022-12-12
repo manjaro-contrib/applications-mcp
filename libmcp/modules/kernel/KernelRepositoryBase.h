@@ -19,7 +19,7 @@ struct KernelRepositoryBase
 {
     ~KernelRepositoryBase() = default;
 
-    virtual std::future<std::vector<Kernel>> get_kernels() = 0;
+    virtual void get_kernels(const std::function<void(const std::vector<Kernel> &)> &) = 0;
 };
 
 } // namespace MCP::Lib::Modules::Kernel

@@ -9,7 +9,7 @@ class KernelRepository : public KernelRepositoryBase
 {
 public:
     explicit KernelRepository(gi::repository::Pamac::Database &database) : m_database(database) {}
-    virtual std::future<std::vector<Kernel>> get_kernels() override;
+    void get_kernels(const std::function<void(const std::vector<Kernel> &)> &) override;
 
 private:
     gi::repository::Pamac::Database &m_database;

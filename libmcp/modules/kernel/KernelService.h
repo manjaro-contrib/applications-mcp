@@ -30,10 +30,12 @@ public:
         const std::string &package_name,
         Common::ProgressNotifierBase<Common::TransactionProgress> &progress) override;
 
-    virtual std::future<std::optional<std::string>> pull_changelog(
-        const std::pair<int, int> &version) override;
-    virtual std::future<std::vector<std::string>> get_extra_module_names(
-        const std::string &package_name) override;
+    virtual void pull_changelog(
+        const std::pair<int, int> &version,
+        const std::function<void(const std::optional<std::string> &)> &cb) override;
+    virtual void get_extra_module_names(
+        const std::string &package_name,
+        const std::function<void(const std::vector<std::string> &)> &cb) override;
 
 private:
     gi::repository::Pamac::Database &m_database;
