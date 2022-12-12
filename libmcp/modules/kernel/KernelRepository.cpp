@@ -7,9 +7,10 @@
 
 #include <gio/asyncresult.hpp>
 
-std::future<std::vector<MCP::Lib::Modules::Kernel::Kernel>> MCP::Lib::Modules::Kernel::KernelRepository::get_kernels()
-{
-    auto promise = std::make_shared<std::promise<std::vector<MCP::Lib::Modules::Kernel::Kernel>>>();
+MCP::Lib::Modules::Kernel::KernelRepository::KernelRepository(
+    gi::repository::Pamac::Database &database)
+    : m_database(database)
+{}
 
 void MCP::Lib::Modules::Kernel::KernelRepository::get_kernels(
     const std::function<void(const std::vector<Kernel> &)> &callback)

@@ -17,7 +17,8 @@ namespace MCP::Lib::Modules::Kernel {
 
 struct KernelRepositoryBase
 {
-    ~KernelRepositoryBase() = default;
+    KernelRepositoryBase() = default;
+    virtual ~KernelRepositoryBase() = default;
 
     virtual void get_kernels(const std::function<void(const std::vector<Kernel> &)> &) = 0;
 };
@@ -25,6 +26,5 @@ struct KernelRepositoryBase
 } // namespace MCP::Lib::Modules::Kernel
 
 struct KernelRepositoryBaseDependency
-    : kgr::abstract_service<MCP::Lib::Modules::Kernel::KernelRepositoryBase>,
-      kgr::defaults_to<struct KernelRepositoryDependency>
+    : kgr::abstract_service<MCP::Lib::Modules::Kernel::KernelRepositoryBase>
 {};

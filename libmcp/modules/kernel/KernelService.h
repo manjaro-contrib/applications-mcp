@@ -14,12 +14,14 @@
 #include <optional>
 #include <vector>
 
+#include <common/PamacDatabaseService.h>
+
 namespace MCP::Lib::Modules::Kernel {
 
 class KernelService : public KernelServiceBase
 {
 public:
-    KernelService(gi::repository::Pamac::Database &database);
+    explicit KernelService(gi::repository::Pamac::Database &database);
 
     virtual ~KernelService() = default;
 
@@ -42,3 +44,8 @@ private:
 };
 
 } // namespace MCP::Lib::Modules::Kernel
+
+struct KernelServiceDependency : kgr::single_service<MCP::Lib::Modules::Kernel::KernelService,
+                                                     kgr::dependency<PamacDatabaseService>>,
+                                 kgr::overrides<KernelServiceBaseDependency>
+{};

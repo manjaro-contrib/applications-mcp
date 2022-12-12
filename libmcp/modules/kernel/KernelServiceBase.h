@@ -44,7 +44,5 @@ struct KernelServiceBase
 } // namespace MCP::Lib::Modules::Kernel
 
 struct KernelServiceBaseDependency
-    : kgr::abstract_service<MCP::Lib::Modules::Kernel::KernelServiceBase>,
-      kgr::defaults_to<struct KernelServiceDependency>
-
+    : kgr::abstract_service<MCP::Lib::Modules::Kernel::KernelServiceBase>
 {};
