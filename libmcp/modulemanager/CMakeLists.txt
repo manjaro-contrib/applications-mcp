@@ -9,6 +9,8 @@ FetchContent_Declare(
     GIT_PROGRESS   TRUE
     USES_TERMINAL_DOWNLOAD TRUE
 )
+
+set(KANGARU_REVERSE_DESTRUCTION ON)
 FetchContent_MakeAvailable(kangaru)
 
 
