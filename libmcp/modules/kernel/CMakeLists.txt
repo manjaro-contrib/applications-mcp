@@ -33,3 +33,5 @@ if(CACHE_CHANGELOGS)
     add_dependencies(libmcp cache_changelogs)
 
 endif(CACHE_CHANGELOGS)
+
+install(TARGETS libmcp-kernel)

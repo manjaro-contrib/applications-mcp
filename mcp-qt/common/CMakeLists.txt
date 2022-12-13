@@ -18,3 +18,6 @@ target_link_libraries(mcp-qt-common
 add_subdirectory(qml)
 
 add_subdirectory(src)
+
+
+install(TARGETS mcp-qt-common)

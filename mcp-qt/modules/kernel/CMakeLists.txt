@@ -16,3 +16,5 @@ target_link_libraries(mcp-qt-page-kernel
 target_compile_definitions(mcp-qt-page-kernel PUBLIC QT_NO_KEYWORDS)
 
 set_property(TARGET mcp-qt-page-kernel PROPERTY CXX_STANDARD 20)
+
+install(TARGETS mcp-qt-page-kernel)
