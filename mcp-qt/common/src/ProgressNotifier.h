@@ -10,14 +10,11 @@
 
 #include <QObject>
 
-#include <common/ProgressNotifierBase.h>
-#include <common/TransactionProgress.h>
+#include <common/TransactionProgressNotifierBase.h>
 
 namespace MCP::Qt::Common {
 
-class ProgressNotifier
-    : public QObject,
-      public MCP::Lib::Common::ProgressNotifierBase<MCP::Lib::Common::TransactionProgress>
+class ProgressNotifier : public QObject, public MCP::Lib::Common::TransactionProgressNotifierBase
 {
     Q_OBJECT
 public:

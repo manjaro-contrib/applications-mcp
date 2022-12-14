@@ -13,57 +13,10 @@ MCP::Lib::Modules::Kernel::KernelService::KernelService(gi::repository::Pamac::D
     : KernelServiceBase(), m_database(database)
 {}
 
-void connect_transaction_progress(
-    gi::repository::Pamac::Transaction &transaction,
-    MCP::Lib::Common::ProgressNotifierBase<MCP::Lib::Common::TransactionProgress> &progress)
+void run_transaction(gi::repository::Pamac::Transaction &transaction,
+                     MCP::Lib::Common::TransactionProgressNotifierBase &progress)
 {
-    const auto report_action_status_progress = [&progress](const auto &,
-                                                           const std::string &action,
-                                                           const std::string &status,
-                                                           gdouble progress_value) {
-        progress.report(MCP::Lib::Common::TransactionProgress{.action = action,
-                                                              .details = status,
-                                                              .progress = double(progress_value)});
-    };
-
-    transaction.signal_emit_action().connect([&progress](const auto &, const std::string &action) {
-        progress.report(
-            MCP::Lib::Common::TransactionProgress{.action = action, .details = "", .progress = -1});
-    });
-
-    transaction.signal_emit_action_progress().connect(report_action_status_progress);
-
-    transaction.signal_emit_download_progress().connect(report_action_status_progress);
-
-    transaction.signal_emit_hook_progress().connect(
-        [&progress](const auto &,
-                    const std::string &action,
-                    const std::string &details,
-                    [[maybe_unused]] const std::string &status,
-                    gdouble progress_value) {
-            progress.report(
-                MCP::Lib::Common::TransactionProgress{.action = action,
-                                                      .details = details,
-                                                      .progress = double(progress_value)});
-        });
-
-    transaction.signal_emit_script_output().connect([&progress](const auto &,
-                                                                const std::string &details) {
-        progress.report(
-            MCP::Lib::Common::TransactionProgress{.action = "", .details = details, .progress = -1});
-    });
-
-    transaction.signal_emit_error().connect(
-        [&progress](const auto &,
-                    const std::string &err,
-                    gi::repository::GLib::PtrArray details_gptrarray) { progress.error(err); });
-}
-
-void run_transaction(
-    gi::repository::Pamac::Transaction &transaction,
-    MCP::Lib::Common::ProgressNotifierBase<MCP::Lib::Common::TransactionProgress> &progress)
-{
-    connect_transaction_progress(transaction, progress);
+    progress.connect_transaction(transaction);
 
     namespace gir = gi::repository;
 
@@ -94,8 +47,7 @@ void is_updated(gi::repository::Pamac::Database &database, const TCallback &cb)
 }
 
 void MCP::Lib::Modules::Kernel::KernelService::install_kernel(
-    const std::string &package_name,
-    Common::ProgressNotifierBase<MCP::Lib::Common::TransactionProgress> &progress)
+    const std::string &package_name, MCP::Lib::Common::TransactionProgressNotifierBase &progress)
 {
     is_updated(m_database, [&progress, package_name, this](bool updated) {
         if (!updated) {
@@ -114,8 +66,7 @@ void MCP::Lib::Modules::Kernel::KernelService::install_kernel(
 }
 
 void MCP::Lib::Modules::Kernel::KernelService::remove_kernel(
-    const std::string &package_name,
-    Common::ProgressNotifierBase<Common::TransactionProgress> &progress)
+    const std::string &package_name, MCP::Lib::Common::TransactionProgressNotifierBase &progress)
 {
     auto transaction = gi::repository::Pamac::Transaction::new_(m_database);
 

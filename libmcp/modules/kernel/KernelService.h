@@ -25,12 +25,10 @@ public:
 
     virtual ~KernelService() = default;
 
-    virtual void install_kernel(
-        const std::string &package_name,
-        Common::ProgressNotifierBase<Common::TransactionProgress> &progress) override;
-    virtual void remove_kernel(
-        const std::string &package_name,
-        Common::ProgressNotifierBase<Common::TransactionProgress> &progress) override;
+    virtual void install_kernel(const std::string &package_name,
+                                MCP::Lib::Common::TransactionProgressNotifierBase &progress) override;
+    virtual void remove_kernel(const std::string &package_name,
+                               MCP::Lib::Common::TransactionProgressNotifierBase &progress) override;
 
     virtual void pull_changelog(
         const std::pair<int, int> &version,

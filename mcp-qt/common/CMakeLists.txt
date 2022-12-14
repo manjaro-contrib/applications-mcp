@@ -15,6 +15,9 @@ target_link_libraries(mcp-qt-common
     KF5::Auth
 )
 
+
+target_compile_definitions(mcp-qt-common PUBLIC QT_NO_KEYWORDS)
+
 add_subdirectory(qml)
 
 add_subdirectory(src)

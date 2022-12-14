@@ -8,8 +8,7 @@
 
 #include <kangaru/kangaru.hpp>
 
-#include <common/ProgressNotifierBase.h>
-#include <common/TransactionProgress.h>
+#include <common/TransactionProgressNotifierBase.h>
 
 #include <future>
 #include <optional>
@@ -25,10 +24,10 @@ struct KernelServiceBase
     virtual ~KernelServiceBase() = default;
 
     virtual void install_kernel(const std::string &package_name,
-                                Common::ProgressNotifierBase<Common::TransactionProgress> &progress)
+                                Common::TransactionProgressNotifierBase &progress)
         = 0;
     virtual void remove_kernel(const std::string &package_name,
-                               Common::ProgressNotifierBase<Common::TransactionProgress> &progress)
+                               Common::TransactionProgressNotifierBase &progress)
         = 0;
 
     virtual void pull_changelog(const std::pair<int, int> &version,
