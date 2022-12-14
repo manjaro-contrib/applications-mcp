@@ -10,6 +10,8 @@ void KernelViewModel::init()
 {
     connect(&m_progressNotifier, &Common::ProgressNotifier::finished, this, [this]() {
         setCurrentTransactionKernelName(QString{});
+
+        m_model.update();
     });
 }
 
