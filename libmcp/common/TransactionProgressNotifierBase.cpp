@@ -16,6 +16,10 @@ void connect_transaction_progress(
 void TransactionProgressNotifierBase::disconnect_transaction()
 {
     for (gulong &connection_id : m_connections) {
+        if (connection_id == 0) {
+            continue;
+        }
+
         m_current_transaction.disconnect(connection_id);
         connection_id = 0;
     }

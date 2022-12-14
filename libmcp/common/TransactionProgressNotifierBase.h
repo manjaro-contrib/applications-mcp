@@ -25,7 +25,7 @@ public:
     bool connect_transaction(gi::repository::Pamac::Transaction &transaction);
 
 private:
-    std::array<gulong, 6> m_connections;
+    std::array<gulong, 6> m_connections = {0};
     gi::repository::Pamac::Transaction m_current_transaction;
 };
 
