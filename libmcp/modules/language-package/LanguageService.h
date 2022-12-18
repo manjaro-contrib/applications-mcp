@@ -7,11 +7,10 @@
 #pragma once
 
 #include "LanguagePackage.h"
-#include <LanguagePackageServiceBase.h>
+#include "LanguagePackageServiceBase.h"
 
 #include <kangaru/service.hpp>
 #include <pamac/pamac.hpp>
-#include <sigc++/sigc++.h>
 
 #include <common/PamacDatabaseService.h>
 #include <common/TransactionProgressNotifierBase.h>
