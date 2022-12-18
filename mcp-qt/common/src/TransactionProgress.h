@@ -10,7 +10,7 @@
 
 #include <common/TransactionProgress.h>
 
-namespace MCP::Qt {
+namespace MCP::Qt::Common {
 
 struct TransactionProgress
 {
@@ -29,6 +29,6 @@ public:
 
     MCP::Lib::Common::TransactionProgress m_progressHandle;
 };
-} // namespace MCP::Qt
+} // namespace MCP::Qt::Common
 
-Q_DECLARE_METATYPE(MCP::Qt::TransactionProgress)
+Q_DECLARE_METATYPE(MCP::Qt::Common::TransactionProgress)

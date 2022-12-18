@@ -11,7 +11,9 @@
 #include "KernelListModel.h"
 
 namespace MCP::Qt::Kernel {
+namespace {
 using namespace Common;
+}
 class KernelViewModel : public QObject
 {
     Q_OBJECT
@@ -42,7 +44,7 @@ public:
     Q_INVOKABLE void getExtraModules(const QString &pkgName, const QJSValue &cb);
     Q_INVOKABLE void getChangelog(int major, int minor, const QJSValue &cb);
 
-    Common::ProgressNotifier *progressNotifier();
+    ProgressNotifier *progressNotifier();
 
     QString currentTransactionKernelName() const;
     void setCurrentTransactionKernelName(const QString &newCurrentTransactionKernelName);
@@ -61,7 +63,7 @@ private:
     Lib::Modules::Kernel::KernelServiceBase &m_service;
     Lib::Modules::Kernel::KernelRepositoryBase &m_repository;
 
-    Common::ProgressNotifier m_progressNotifier;
+    ProgressNotifier m_progressNotifier;
     QString m_currentTransactionKernelName;
 };
 } // namespace MCP::Qt::Kernel
