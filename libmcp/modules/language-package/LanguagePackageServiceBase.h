@@ -19,6 +19,8 @@ namespace MCP::Lib::Modules::LanguagePackage {
 
 struct LanguagePackageServiceBase
 {
+    virtual ~LanguagePackageServiceBase() = default;
+
     virtual void get_available_packages(
         const std::function<void(const std::vector<LanguagePackage>)> &callback)
         = 0;

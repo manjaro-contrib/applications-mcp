@@ -24,6 +24,7 @@ class LanguageService : public LanguagePackageServiceBase
 {
 public:
     LanguageService(gi::repository::Pamac::Database &db) : m_db(db) {}
+    ~LanguageService() = default;
 
     virtual void get_available_packages(
         const std::function<void(const std::vector<LanguagePackage>)> &callback) override;
