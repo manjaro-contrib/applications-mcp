@@ -28,5 +28,9 @@ inline bool operator<(const LanguagePackage &lhs, const LanguagePackage &rhs)
 {
     return lhs.package_name < rhs.package_name;
 }
+inline bool operator==(const LanguagePackage &lhs, const LanguagePackage &rhs)
+{
+    return lhs.package_name == rhs.package_name;
+}
 
 } // namespace MCP::Lib::Modules::LanguagePackage
