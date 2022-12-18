@@ -5,7 +5,7 @@ add_library(libmcp-language-package SHARED
     LanguagePackage.h
     LanguageService.cpp
     LanguageService.h
-
+    LanguagePackageServiceBase.h
 )
 
 target_link_libraries(libmcp-language-package PUBLIC

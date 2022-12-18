@@ -9,9 +9,11 @@
 #include "LanguagePackage.h"
 #include <LanguagePackageServiceBase.h>
 
+#include <kangaru/service.hpp>
 #include <pamac/pamac.hpp>
 #include <sigc++/sigc++.h>
 
+#include <common/PamacDatabaseService.h>
 #include <common/TransactionProgressNotifierBase.h>
 
 #include <vector>
@@ -33,3 +35,9 @@ private:
 };
 
 } // namespace MCP::Lib::Modules::LanguagePackage
+
+struct LanguageServiceDependency
+    : kgr::single_service<MCP::Lib::Modules::LanguagePackage::LanguageService,
+                          kgr::dependency<PamacDatabaseService>>,
+      kgr::overrides<LanguageServiceBaseDependency>
+{};

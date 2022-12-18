@@ -13,6 +13,8 @@
 
 #include <common/TransactionProgressNotifierBase.h>
 
+#include <kangaru/service.hpp>
+
 namespace MCP::Lib::Modules::LanguagePackage {
 
 struct LanguagePackageServiceBase
@@ -24,3 +26,7 @@ struct LanguagePackageServiceBase
 };
 
 } // namespace MCP::Lib::Modules::LanguagePackage
+
+struct LanguageServiceBaseDependency
+    : kgr::abstract_service<MCP::Lib::Modules::LanguagePackage::LanguagePackageServiceBase>
+{};
