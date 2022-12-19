@@ -1,6 +1,6 @@
 /* === This file is part of MCP ===
  *
- *   SPDX-FileCopyrightText: %YEAR% Artem Grinev <agrinev@manjaro.org>
+ *   SPDX-FileCopyrightText: 2022 Artem Grinev <agrinev@manjaro.org>
  *   SPDX-License-Identifier: GPL-3.0-or-later
  *
  */
