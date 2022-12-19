@@ -7,3 +7,5 @@ add_library(libmcp-common SHARED
 )
 
 set_target_properties(libmcp-common PROPERTIES LINKER_LANGUAGE CXX)
+
+install(TARGETS libmcp-common)
