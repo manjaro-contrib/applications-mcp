@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/language-package-page">
+        <file>package/contents/ui/View.qml</file>
+        <file>package/contents/ui/LanguagePackListView.qml</file>
+        <file>package/contents/ui/LanguagePackDelegate.qml</file>
+    </qresource>
+</RCC>

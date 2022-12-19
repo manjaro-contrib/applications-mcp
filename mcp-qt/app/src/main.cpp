@@ -7,6 +7,7 @@
 #include <common/PamacDatabaseService.h>
 
 #include <modules/kernel/KernelModuleDescription.h>
+#include <modules/language-package/LanguagePackageModuleDescription.h>
 
 int main(int argc, char **argv)
 {
@@ -24,6 +25,8 @@ int main(int argc, char **argv)
         gi::repository::Pamac::Config::new_("/etc/mcp/pamac.conf")));
 
     window.manager()->load_from_description<MCP::Qt::Kernel::KernelModuleDescription>();
+    window.manager()
+        ->load_from_description<MCP::Qt::LanguagePackage::LanguagePackageModuleDescription>();
 
     window.show();
 

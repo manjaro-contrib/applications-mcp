@@ -24,4 +24,5 @@ target_include_directories(mcp-qt PRIVATE ${CMAKE_CURRENT_LIST_DIR})
 add_subdirectory(modules)
 
 target_link_libraries(mcp-qt PRIVATE
-    mcp-qt-page-kernel)
+    mcp-qt-page-kernel
+    mcp-qt-page-language-package)
