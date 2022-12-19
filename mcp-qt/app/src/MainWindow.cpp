@@ -27,7 +27,7 @@ MainWindow::MainWindow() : QMainWindow(), ui(new Ui::MainWindow)
             [this](const auto &info, auto *view) {
                 QVariantList model = ui->quickWidget->rootObject()->property("modules").toList();
 
-                model.append(QVariantMap({{"name", QString::fromStdString(info.name)}}));
+                model.append(MCP::Qt::mapModuleToVariantMap(info));
 
                 ui->quickWidget->rootObject()->setProperty("modules", model);
             });

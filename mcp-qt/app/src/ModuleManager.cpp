@@ -15,4 +15,11 @@ ModuleManager::ModuleManager(QObject *parent) : QObject{parent}
 
 ModuleManager::~ModuleManager() {}
 
+QVariantMap mapModuleToVariantMap(const Lib::Common::Modules::ModuleMetaInfo &info)
+{
+    return {{"name", QString::fromStdString(info.name)},
+            {"description", QString::fromStdString(info.description)},
+            {"icon", QString::fromStdString(info.icon)}};
+}
+
 } // namespace MCP::Qt
