@@ -19,3 +19,5 @@ set_property(TARGET libmcp-language-package PROPERTY CXX_STANDARD 23)
 
 
 install(TARGETS libmcp-language-package)
+
+install(FILES ${CMAKE_CURRENT_LIST_DIR}/language_packages.json DESTINATION share/mcp)
