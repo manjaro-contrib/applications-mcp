@@ -7,10 +7,6 @@ import org.manjaro.mcp.components 1.0 as Components
 
 Kirigami.ScrollablePage {
 
-    Component.onCompleted: {
-        console.log("Hello")
-    }
-
     id: root
 
     Kirigami.PromptDialog {
