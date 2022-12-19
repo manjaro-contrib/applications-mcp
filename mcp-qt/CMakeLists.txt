@@ -25,4 +25,5 @@ add_subdirectory(modules)
 
 target_link_libraries(mcp-qt PRIVATE
     mcp-qt-page-kernel
-    mcp-qt-page-language-package)
+    mcp-qt-page-language-package
+    msm_page_mhwd)

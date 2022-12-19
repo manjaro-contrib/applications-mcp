@@ -14,6 +14,7 @@
 
 #include <modules/kernel/KernelModuleDescription.h>
 #include <modules/language-package/LanguagePackageModuleDescription.h>
+#include <modules/mhwd-legacy/MhwdLegacyModuleDescription.h>
 
 int main(int argc, char **argv)
 {
@@ -33,6 +34,7 @@ int main(int argc, char **argv)
     window.manager()->load_from_description<MCP::Qt::Kernel::KernelModuleDescription>();
     window.manager()
         ->load_from_description<MCP::Qt::LanguagePackage::LanguagePackageModuleDescription>();
+    window.manager()->load_from_description<MCP::Qt::MhwdLegacy::ModuleDescription>();
 
     window.show();
 

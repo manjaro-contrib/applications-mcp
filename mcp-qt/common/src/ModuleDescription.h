@@ -20,6 +20,23 @@ namespace {
 namespace Modules = MCP::Lib::Common::Modules;
 }
 
+template<const char Name[], const char Description[], const char Icon[], typename TWidget>
+class LegacyModuleDescription : public Modules::ModuleDescription<Name, Description, Icon>
+{
+public:
+    static void inject(QWidget *wgt, kgr::container &container)
+    {
+        //do nothing
+    }
+
+    static void register_dependencies(kgr::container &container)
+    {
+        //do nothing
+    }
+
+    static QWidget *create_view() { return new TWidget; }
+};
+
 template<typename T>
 concept ExtensionPlugin = requires(T, const char uri[], kgr::container &container)
 {
