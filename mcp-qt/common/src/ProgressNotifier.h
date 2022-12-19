@@ -27,7 +27,7 @@ public:
 
 Q_SIGNALS:
     void started();
-    void progressChanged(const MCP::Qt::TransactionProgress &progress);
+    void progressChanged(const MCP::Qt::Common::TransactionProgress &progress);
     void finished(bool success);
     void errorOccured(const QString &message);
 };
