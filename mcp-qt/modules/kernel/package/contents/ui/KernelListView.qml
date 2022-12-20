@@ -11,7 +11,7 @@ ListView {
 
     delegate: KernelDelegate {
         anchors.horizontalCenter: parent.horizontalCenter
-        width: parent.width - 2
+
         onShowChangelog: {
             listView.showChangelog(model.majorVersion, model.minorVersion)
         }
