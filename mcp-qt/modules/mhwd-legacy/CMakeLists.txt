@@ -46,6 +46,8 @@ if(MCP_BUILD_KCMS)
 
     install(TARGETS msm_mhwd DESTINATION ${PLUGIN_INSTALL_DIR})
     install(FILES msm_mhwd.desktop DESTINATION ${SERVICES_INSTALL_DIR})
+    set_property(TARGET msm_mhwd PROPERTY CXX_STANDARD 11)
+
 endif(MCP_BUILD_KCMS)
 
 # MSM PAGE
