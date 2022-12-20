@@ -7,7 +7,12 @@ FetchContent_Declare(
     GIT_PROGRESS   TRUE
     USES_TERMINAL_DOWNLOAD TRUE
 )
-FetchContent_MakeAvailable(cppgir)
+FetchContent_GetProperties(cppgir)
+if(NOT cppgir_POPULATED)
+    FetchContent_Populate(cppgir)
+    add_subdirectory(${cppgir_SOURCE_DIR} ${cppgir_BINARY_DIR} EXCLUDE_FROM_ALL)
+endif(NOT cppgir_POPULATED)
+
 
 
 

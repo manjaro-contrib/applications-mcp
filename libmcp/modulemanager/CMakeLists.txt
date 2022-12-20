@@ -11,8 +11,11 @@ FetchContent_Declare(
 )
 
 set(KANGARU_REVERSE_DESTRUCTION ON)
-FetchContent_MakeAvailable(kangaru)
-
+FetchContent_GetProperties(kangaru)
+if(NOT kangaru_POPULATED)
+    FetchContent_Populate(kangaru)
+    add_subdirectory(${kangaru_SOURCE_DIR} ${kangaru_BINARY_DIR} EXCLUDE_FROM_ALL)
+endif(NOT kangaru_POPULATED)
 
 target_sources(libmcp PRIVATE
     ModuleDescription.h
