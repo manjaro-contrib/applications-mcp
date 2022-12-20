@@ -10,10 +10,6 @@ Kirigami.OverlaySheet {
     property var minorVersion
     property string text: ""
 
-    onTextChanged: {
-        console.log(loadingProgressBar.visible)
-    }
-
     header: Kirigami.Heading {
         textFormat: Text.RichText
         text: qsTr(`${changelogSheet.majorVersion}.${changelogSheet.minorVersion} Changelog ― by <a href=\'https://kernelnewbies.org\'>Linux Kernel Newbies</a>`)
