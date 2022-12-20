@@ -31,13 +31,13 @@ target_link_libraries(libmcp-common
 
 ## Main library
 add_library(libmcp
-    SHARED
+    INTERFACE
 )
 
 set_target_properties(libmcp PROPERTIES PREFIX "" LINKER_LANGUAGE CXX)
 
 target_include_directories(libmcp INTERFACE ${CMAKE_CURRENT_LIST_DIR})
-target_link_libraries(libmcp PUBLIC
+target_link_libraries(libmcp INTERFACE
     libmcp-common)
 
 add_subdirectory(modulemanager)
