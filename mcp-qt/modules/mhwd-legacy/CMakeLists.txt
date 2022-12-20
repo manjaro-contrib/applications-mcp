@@ -31,7 +31,7 @@ set(MHWD_RESOURCES
     mhwd.qrc)
 QT5_ADD_RESOURCES (MHWD_SRCS ${MHWD_RESOURCES})
 
-if(BUILD_KCMS)
+if(MCP_BUILD_KCMS)
     # KCM Module
     set(MHWD_KCM_SRCS
         ${MHWD_SRCS}
@@ -46,7 +46,7 @@ if(BUILD_KCMS)
 
     install(TARGETS msm_mhwd DESTINATION ${PLUGIN_INSTALL_DIR})
     install(FILES msm_mhwd.desktop DESTINATION ${SERVICES_INSTALL_DIR})
-endif(BUILD_KCMS)
+endif(MCP_BUILD_KCMS)
 
 # MSM PAGE
 set(MHWD_PAGE_SRCS

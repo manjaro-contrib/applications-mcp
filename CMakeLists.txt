@@ -13,6 +13,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(MCP_BUILD_CORE "Build library" ON)
 option(MCP_BUILD_GUI_QT "Build Qt GUI" ON)
+option(MCP_BUILD_KCMS "Build KDE Config Modules" OFF)
 
 find_package(fmt REQUIRED)
 

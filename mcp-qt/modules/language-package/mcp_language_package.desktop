@@ -3,7 +3,7 @@ Icon=yast-language
 Type=Service
 
 X-KDE-ServiceTypes=KCModule
-X-KDE-Library=mcp_langpack
+X-KDE-Library=mcp_language_package
 X-KDE-ParentApp=kcontrol
 X-KDE-System-Settings-Parent-Category=manjaro
 X-KDE-Keywords=language,manjaro
