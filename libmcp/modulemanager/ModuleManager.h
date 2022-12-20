@@ -34,6 +34,8 @@ public:
 
         T::inject(view, m_container);
 
+        T::init(view);
+
         const auto &it = m_loaded_modules.emplace_back(
             std::pair{T::meta_info(), std::unique_ptr<TView>(view)});
 

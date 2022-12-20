@@ -35,6 +35,10 @@ public:
     }
 
     static QWidget *create_view() { return new TWidget; }
+    static void init(QWidget *wgt)
+    {
+        //do nothing
+    }
 };
 
 template<typename T>
@@ -67,15 +71,13 @@ public:
         TPlugin::registerDependencies(container);
     }
 
-    static QWidget *create_view()
+    static QWidget *create_view() { return new QQuickWidget; }
+
+    static void init(QWidget *wgt)
     {
         TPlugin::registerTypes(Name);
-        auto wgt = new QQuickWidget;
-
-        wgt->setResizeMode(QQuickWidget::SizeRootObjectToView);
-        wgt->setSource(QUrl(QString::fromUtf8(ResourceUrl)));
-
-        return wgt;
+        qobject_cast<QQuickWidget *>(wgt)->setResizeMode(QQuickWidget::SizeRootObjectToView);
+        qobject_cast<QQuickWidget *>(wgt)->setSource(QUrl(QString::fromUtf8(ResourceUrl)));
     }
 };
 
