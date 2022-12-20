@@ -1,4 +1,18 @@
-set(CMAKE_CXX_STANDARD 23)
+
+message(STATUS "Downloading country-flags dependency...")
+
+FetchContent_Declare(
+    country-flags
+    GIT_REPOSITORY https://github.com/hampusborgos/country-flags.git
+    GIT_TAG        origin/main
+    GIT_PROGRESS   TRUE
+    USES_TERMINAL_DOWNLOAD TRUE
+)
+FetchContent_GetProperties(country-flags)
+if(NOT country-flags_POPULATED)
+    FetchContent_Populate(country-flags)
+endif(NOT country-flags_POPULATED)
+
 
 add_library(libmcp-language-package SHARED
     LanguagePackage.cpp
@@ -20,4 +34,6 @@ set_property(TARGET libmcp-language-package PROPERTY CXX_STANDARD 23)
 
 install(TARGETS libmcp-language-package)
 
-install(FILES ${CMAKE_CURRENT_LIST_DIR}/language_packages.json DESTINATION share/mcp)
+install(FILES ${CMAKE_CURRENT_LIST_DIR}/language_packages.json DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/mcp)
+
+install(DIRECTORY ${country-flags_SOURCE_DIR}/svg/ DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/mcp/country-flags)
