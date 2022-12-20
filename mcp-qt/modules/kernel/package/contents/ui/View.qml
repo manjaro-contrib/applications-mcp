@@ -92,6 +92,12 @@ Kirigami.ScrollablePage {
             changelogSheet.text = changelogText
             changelogSheet.open()
         }
+
+        onSheetOpenChanged: {
+            if (!sheetOpen) {
+                changelogSheet.text = ""
+            }
+        }
     }
 
     KernelListView {
